@@ -5,39 +5,43 @@ import lib.qrimage.*
 
 object main extends App {
     
-    val s = "https://blog.thoughtsrecurring.com"
+    // Replace s with the string you want to encode.
+    val s = "https://google.com"
+    
+    println("Generating QR Code:")
+    println(s"\tData String: $s")
+    
+    println("\tGetting required QR code parameters...")
     val dat = QR(s)
+    val width = QRArray.width
     
-    println(dat)
-    println(dat.data)
-    println(getQRCharCountBitString(dat))
-    
+    println("\tEncoding data string to bits...")
     val dataBitString = getDataBitString(dat)
     val l = getErrorCorrectionLevel(dat).get
     val allCodeWords = getFullDataCodeWords(dat)
-    println(l)
 
-    
+    println("\tGenerating error correction codes...")
     val bitStringWithEC = generateBinaryStringWithErrorCorrection(allCodeWords,
         l.generatorPolyExponents,
         l.nCodeWords / l.nBlocks,
         l.nBlocks)
     
-    println(bitStringWithEC)
+    println("\tGenerating QR image...")
+    println("\t\t- Placing a required bits into image...")
+    val initialQR = QRArray.placeAllBits(bitStringWithEC)
     
-    val x = QRArray.placeInfoPatterns(
-        QRArray.placeDarkModule(
-            QRArray.placeTimingPatterns(
-                QRArray.placeAlignmentPattern(
-                    QRArray.placeSeparatorPatterns(
-                        QRArray.placeAllFinderPatterns(QRArray.qrArr)
-                    )
-                )
-            )
-        )
-    )
+    println("\t\t- Applying and selecting best QR mask to use...")
+    val (maskID, bestMaskedQR) = QRMask.selectBestMask(initialQR)
     
-    val xWithData = QRArray.placeDataBits(x, bitStringWithEC)
+    println("\t\t- Calculating information and version bits...")
+    val infobits = QRInfo.calculateInfoBits(l, maskID)
     
-    print(xWithData.map(_.mkString(",")).mkString("\n"))
+    println("\t\t- Placing information and version bits and inserting quiet area around QR...")
+    val finalQR = QRArray.placeQuietArea(QRInfo.placeInfoBits(bestMaskedQR, infobits))
+    
+    println("\t\t- Rendering image...")
+    Renderer.generate(finalQR)
+    
+    println("#### DONE! ####")
+
 }

@@ -2,6 +2,8 @@ import org.scalatest.funsuite.AnyFunSuite
 import lib.qrdata.{QR, encodeQRData}
 import lib.qrdata.QRBitStringFuncs.*
 import lib.errorCorrection.*
+import lib.qrdata.ErrorCorrectionLevel.L
+import lib.qrimage.*
 
 class QREncoderSuite extends AnyFunSuite {
     
@@ -54,5 +56,34 @@ class ErrorCorrectionSuite extends AnyFunSuite {
         val (_, eccodes) = generateBlockCodewords(Some(msg), gen, msg.length, 1).get(0)
         
         assert(eccodes == List(213, 199, 11, 45, 115, 247, 241, 223, 229, 248, 154, 117, 154, 111, 86, 161, 111, 39))
+    }
+}
+
+class MaskPenaltySuite extends AnyFunSuite {
+    
+    test("Blocks same colour penalty: Same coloured blocks found") {
+        val p = QRMask.MaskPenalties.blocksSameColor(Array(Array[QRModule](QRModule.White, QRModule.White), Array[QRModule](QRModule.White, QRModule.White)))
+        
+        assert(p == 3)
+    }
+    
+    test("Blocks same colour penalty: No same coloured blocks found") {
+        val p = QRMask.MaskPenalties.blocksSameColor(Array(Array[QRModule](QRModule.Black, QRModule.White), Array[QRModule](QRModule.White, QRModule.White)))
+        
+        assert(p == 0)
+    }
+    
+    test("Match bit colour function: Different colour") {
+        assert(!QRMask.MaskPenalties.matchBitColor(QRModule.White, QRModule.Black))
+    }
+    
+    test("Match bit colour function: Same colour") {
+        assert(QRMask.MaskPenalties.matchBitColor(QRModule.Black, QRModule.Black))
+    }
+}
+
+class QRInfoSuite extends AnyFunSuite {
+    test("QR Info String: Error Correction = L, Mask type = 4") {
+        assert(QRInfo.calculateInfoBits(L, 4) == "110011000101111")
     }
 }

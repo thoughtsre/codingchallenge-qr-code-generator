@@ -14,7 +14,8 @@ package lib.qrdata {
                               val nBlocks: Int,
                               val nECCodewords: Int,
                               val codewordsPerBlock: Int,
-                              val generatorPolyExponents: List[Int]
+                              val generatorPolyExponents: List[Int],
+                              val infoIDString: String
                              ) {
         case L extends ErrorCorrectionLevel(
             80,
@@ -24,7 +25,9 @@ package lib.qrdata {
             1,
             20,
             80,
-            List(0,17,60,79,50,61,163,26,187,202,180,221,225,83,239,156,164,212,212,188,190))
+            List(0,17,60,79,50,61,163,26,187,202,180,221,225,83,239,156,164,212,212,188,190),
+            "01")
+            
         case M extends ErrorCorrectionLevel(
             64,
             149,
@@ -33,7 +36,9 @@ package lib.qrdata {
             2,
             18,
             32,
-            List(0,215,234,158,94,184,97,118,170,79,187,152,148,252,179,5,98,96,153))
+            List(0,215,234,158,94,184,97,118,170,79,187,152,148,252,179,5,98,96,153),
+            "00")
+            
         case Q extends ErrorCorrectionLevel(
             48,
             111,
@@ -42,7 +47,9 @@ package lib.qrdata {
             2,
             26,
             29,
-            List(0,173,125,158,2,103,182,118,17,145,201,111,28,165,53,161,21,245,142,13,102,48,227,153,145,218,70))
+            List(0,173,125,158,2,103,182,118,17,145,201,111,28,165,53,161,21,245,142,13,102,48,227,153,145,218,70),
+            "11")
+            
         case H extends ErrorCorrectionLevel(
             36,
             82,
@@ -51,7 +58,9 @@ package lib.qrdata {
             4,
             16,
             9,
-            List(0,120,104,107,109,102,161,76,3,91,191,147,169,182,194,225,120))
+            List(0,120,104,107,109,102,161,76,3,91,191,147,169,182,194,225,120),
+            "10")
+            
     }
     
     /*
