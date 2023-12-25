@@ -6,7 +6,7 @@ import lib.qrimage.*
 object main extends App {
     
     // Replace s with the string you want to encode.
-    val s = "https://google.com"
+    val s = "https://gitlab.com/bzai-public/codingchallenge-qr-code-generator/"
     
     println("Generating QR Code:")
     println(s"\tData String: $s")

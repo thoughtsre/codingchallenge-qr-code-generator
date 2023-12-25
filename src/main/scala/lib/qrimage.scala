@@ -4,6 +4,7 @@ package lib.qrimage {
     import lib.qrimage.QRModule.{Black, White}
     import lib.utils.QRHelpers.leftPadZeroBinaryString
 
+    import java.awt.Image
     import java.awt.image.BufferedImage
     import java.io.File
     import javax.imageio.ImageIO
@@ -694,7 +695,22 @@ package lib.qrimage {
                 image.setRGB(i, j, c)
             }
             
-            ImageIO.write(image, "png", new File(outFname))
+            ImageIO.write(convertToBufferedImage(image.getScaledInstance(512, 512, Image.SCALE_REPLICATE))
+                , "png", new File(outFname))
+        }
+        
+        def convertToBufferedImage(img: Image) = {
+            
+            // Create a buffered image with transparency
+            val bi = new BufferedImage(
+                img.getWidth(null), img.getHeight(null),
+                BufferedImage.TYPE_INT_ARGB);
+            
+            val graphics2D = bi.createGraphics();
+            graphics2D.drawImage(img, 0, 0, null);
+            graphics2D.dispose();
+            
+            bi
         }
     }
     
