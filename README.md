@@ -16,4 +16,4 @@ The language chose is **Scala**.
 - I had a lot of fun learning about Reed-Soloman error correction (and actually trying to implement it in the QR code generator)
 - The entire project was a lot more complicated that I thought it would be. There are quite a few *special cases* that needed to be dealt with in the generation process, such as making sure that the data bits were placed to the *left* of the *vertical* alignment patterns when you encounter them.
 - Tried to follow as closely as possible the principles of functional programming. For example, no side effects, map/fold/reduce and higher-order functions.
-s
+
