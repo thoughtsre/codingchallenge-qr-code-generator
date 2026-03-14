@@ -1,3 +1,5 @@
+> **This repo has been migrated to [GitHub](https://github.com/thoughtsre/codingchallenge-qr-code-generator).**
+
 # Coding Challenge - QR Code Generator
 
 ## Overview
